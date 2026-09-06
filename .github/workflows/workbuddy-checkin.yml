@@ -3,6 +3,9 @@ name: WorkBuddy 每日签到
 on:
   schedule:
     # cron 用 UTC，北京时间 = UTC + 8
+    # 每天跑两次，互为兜底（脚本幂等，重复执行不会重复发积分）
+    # 北京时间 06:00 -> UTC 22:00（前一天）
+    - cron: '0 22 * * *'
     # 北京时间 11:45 -> UTC 03:45
     - cron: '45 3 * * *'
   workflow_dispatch:
